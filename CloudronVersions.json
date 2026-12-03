@@ -39,6 +39,45 @@
       "creationDate": "Thu, 03 Dec 2026 20:48:20 GMT",
       "ts": "Thu, 03 Dec 2026 20:48:20 GMT",
       "publishState": "published"
+    },
+    "0.6.12": {
+      "manifest": {
+        "id": "br.com.grupopagotto.maritaca",
+        "title": "Maritaca",
+        "author": "Grupo Pagotto",
+        "description": "# Maritaca\n\nMaritaca conecta gateways Android ligados a radios PTT e retransmite audio\nentre bases pela internet.\n\nEsta versao inclui o bridge WebSocket V2 e um portal operacional somente para\nleitura, com estado do servidor, bases conectadas, uso do canal e eventos\nrecentes. O servidor nao grava audio e nao oferece transmissao pelo navegador.",
+        "tagline": "Bridge operacional para radios PTT",
+        "version": "0.6.12",
+        "upstreamVersion": "0.6.12",
+        "minBoxVersion": "9.2.0",
+        "healthCheckPath": "/healthz",
+        "httpPort": 8080,
+        "addons": {
+          "localstorage": {}
+        },
+        "manifestVersion": 2,
+        "memoryLimit": 268435456,
+        "postInstallMessage": "O servidor Maritaca foi instalado com o segredo informado durante a instalacao.\n\n`BRIDGE_TOKEN` e obrigatorio e deve ser enviado ao Cloudron no proprio comando\nde instalacao com `--env`. Para trocar o segredo depois, atualize essa variavel\nno Cloudron e configure o mesmo valor em todos os gateways Android.\n\nO portal operacional esta disponivel na URL principal do aplicativo.",
+        "changelog": "[0.6.12]\n* Ajusta o portal: o alerta de cada base fica no cartao, sem repetir na faixa do topo, com a mesma ordem de cartoes e tabela.\n* Melhora contraste, acentos, datas e unidades, e deixa o player de gravacao mais compacto sem perder play, tempo e nome da base.\n* Exclui uma base de verdade com a chave administrativa: remove cadastro, chaves, telemetria, diagnosticos e o acesso imediato do aparelho.\n* Preserva as gravacoes e o historico da base removida, com o nome original e o estado removida.\n\n[0.6.11]\n* Adiciona CI/CD automatizado para publicacao no Docker Hub e atualizacoes via CloudronVersions.json.\n* Preserva gravacoes, telemetria, configuracoes e todos os dados persistentes em /app/data durante updates.\n* Mantem servidor de bridge, audio, PTT, floor, Android e funcionalidades existentes inalterados.\n\n[0.6.10]\n* Mostra controles apenas das bases conectadas, pelo nome da sessao atual. As leituras anteriores continuam no historico de bateria.\n\n[0.6.9]\n* Protege a gravacao ativa na limpeza e finaliza os arquivos aceitos ao encerrar.\n* Painel por base com estado de midia, rota USB e comandos administrativos para suspender ou liberar o PTT.\n* Android 0.6.8 informa o estado do AIOC, latencia do controle e aplicacao da politica de PTT.\n\n[0.6.8]\n* Adiciona bateria, carregamento, temperatura, presenca do AIOC e historico dos celulares por 90 dias.\n* Isola a persistencia da telemetria em worker, com confirmacao apos gravacao e deduplicacao.\n* Adiciona publicacao de APK e atualizacao dirigida por base com credenciais administrativas e de dispositivo separadas.\n* Android 0.6.7 mantem fila offline, monitoramento por evento e instalacao gerenciada condicionada a energia e PTT desligado.\n* Preserva processamento de voz, ganhos, buffers, firmware AIOC e gravacoes existentes.\n\n[0.6.7]\n* Adiciona Interromper/Liberar por base no painel, com confirmacao pelo token atual.\n* Mantem o bloqueio por identidade da base em /app/data/base-control.json, inclusive apos reiniciar o servidor.\n* Impede reconexao da base interrompida e preserva as sessoes das demais bases.\n* Mantem APK, firmware, processamento PCM, ganhos, buffers, prazos e gravacoes existentes inalterados.\n\n[0.6.6]\n* Limita gravacoes e resumos de erros a janelas com rolagem, preservando a leitura nas atualizacoes.\n* Melhora o player de cada gravacao com saltos de 5 segundos, velocidade e recuperacao de falha.\n* Evita duas gravacoes tocando juntas no navegador, sem interferir na escuta ao vivo.\n* Mantem backend, relay, floor, PTT, APK, firmware, token e arquivos de audio inalterados.\n\n[0.6.5]\n* Notifica tambem a base de origem quando o servidor encerra o floor por lease ou limite de 60 segundos.\n* Torna pedidos repetidos do floor ativo idempotentes, preservando a sequencia PCM e os destinos.\n* Registra a causa do encerramento nos diagnosticos existentes, sem mudar o protocolo V2.\n* Android 0.6.3 acompanha o corte e exige fim da portadora antes de novo envio, inclusive apos reconexao.\n* Mantem relay PCM, ganhos, firmware AIOC, gravador, token e limiares antirrajada inalterados.\n\n[0.6.4]\n* Exibe os historicos de atividades e erros em janelas compactas com rolagem independente.\n* Mantem servidor de bridge, audio, PTT, floor, gravacoes e APK inalterados.\n\n[0.6.3]\n* Corrige exclusivamente o empacotamento dos arquivos estaticos do dashboard.\n* Mantem o bridge de radio, audio, PTT, floor, gravacoes e APK inalterados.\n\n[0.6.2]\n* Bloqueia rajadas anormais de floor antes que voltem a acionar os radios remotos.\n* Encerra por seguranca qualquer floor que ultrapasse 60 segundos continuos.\n* Rearma a portadora do Android somente apos o fim seguro de um PTT remoto.\n* Mantem o firmware do AIOC e o caminho PCM do audio inalterados.\n\n[0.6.1]\n* Corrige somente a rotulagem do encerramento nos diagnosticos de transmissao.\n* Mantem o firmware do AIOC e o caminho normal do audio e PTT inalterados.\n\n[0.6.0]\n* Adiciona Controle de erros por base no portal, sem compartilhar o caminho do audio.\n* Coleta diagnosticos passivos de conexao, sequencia, filas, audio USB, PTT e AIOC pelo Android.\n* Registra resumos de transmissao e eventos tecnicos por 30 dias para localizar audios cortados.\n* Mantem o firmware do AIOC e o caminho normal do audio e PTT inalterados.\n\n[0.5.1]\n* Eleva em 25% somente o audio do microfone web enviado aos radios, com saturacao segura.\n* Adiciona diagnosticos agregados no worker de gravacao para identificar transmissoes silenciosas.\n* Mantem inalterados o APK, o protocolo, o monitor, as gravacoes e o relay entre radios.\n\n[0.5.0]\n* Torna a reconexao das bases resiliente a perdas e trocas de rota em enlaces Starlink.\n* Recupera apenas o canal de midia quando possivel e protege audio, floor e PTT contra eventos atrasados.\n* Isola clientes lentos no servidor sem interromper o relay entre bases saudaveis.\n\n[0.4.3]\n* Remove sessoes sem heartbeat e permite a reconexao segura do mesmo gateway.\n* Mantem duplicatas ativas bloqueadas sem alterar Android, audio, relay ou protocolo.\n\n[0.4.2]\n* Torna a escuta web observavel e recupera o AudioContext no gesto do operador.\n* Bloqueia PTT com captura digital zerada e normaliza apenas o microfone do portal.\n* Adiciona provas com quatro bases sem alterar o relay, o protocolo ou o Android.\n\n[0.4.1]\n* Corrige o ownership do armazenamento persistente antes de iniciar o servidor.\n* Valida o storage e o espaco livre antes de declarar o recorder health como ready.\n\n[0.4.0]\n* Adiciona monitor ao vivo best-effort e somente para recepcao.\n* Grava cada transmissao em WAV isolado com retencao de 90 dias.\n* Mantem o comportamento dos radios e do aplicativo Android inalterado.\n\n[0.3.0]\n* Adiciona PTT pelo microfone do navegador para uma base selecionada ou todas.\n* Mantem o relay entre bases e o aplicativo Android inalterados.\n* Usa o mesmo controle global de canal para evitar transmissoes simultaneas.\n\n[0.2.1]\n* Aceita o token temporario de sete caracteres usado pelos gateways de teste.\n* Mantem inalterados o protocolo V2 e a retransmissao de audio.\n\n[0.2.0]\n* Primeiro pacote Cloudron do Maritaca V2.\n* Bridge WebSocket autenticado com floor, fencing e lease.\n* Portal operacional responsivo e somente para leitura.\n* Health check versionado em /healthz.",
+        "website": "https://maritaca.grupopagotto.com.br",
+        "packageUrl": "https://github.com/dcpagotto/Maritaca",
+        "packagerName": "Grupo Pagotto",
+        "packagerUrl": "https://grupopagotto.com.br",
+        "iconUrl": "https://raw.githubusercontent.com/dcpagotto/maritaca-cloudron/main/icon.png",
+        "tags": [
+          "communication",
+          "radio",
+          "ptt",
+          "bridge"
+        ],
+        "mediaLinks": [
+          "https://raw.githubusercontent.com/dcpagotto/maritaca-cloudron/main/icon.png"
+        ],
+        "dockerImage": "docker.io/dcpagotto/maritaca:0.6.12@sha256:8442a2f4aa1ce01ee5d9222e8abd5cc9182f34b5df3c20ff18e348dc3af31119"
+      },
+      "creationDate": "Thu, 03 Dec 2026 21:33:46 GMT",
+      "ts": "Thu, 03 Dec 2026 21:33:46 GMT",
+      "publishState": "published"
     }
   }
 }
